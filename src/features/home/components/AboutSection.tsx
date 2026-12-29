@@ -1,160 +1,43 @@
-import { motion } from "framer-motion";
-import { Card } from "../../../components/Card";
+import { FiDownload } from "react-icons/fi";
+import { contact } from "../contact";
 
-const skills = [
-  "Desarrollo Fullstack",
-  "Algoritmos e Inteligencia Artificial",
-  "Estructura de Datos",
-  "Desarrollo Backend",
-  "Frontend Moderno",
-  "Arquitectura de Software",
-  "Cloud & Infraestructura",
-];
-
-const projects = [
-  {
-    name: "Plataforma Integral de Gestión de Obras Públicas",
-    tag: "Reconocida por OGAIPO",
-    icon: "🏗️",
-  },
-  {
-    name: "Sistema de Monitoreo y Geolocalización de Transporte Urbano",
-    tag: "Prototipo",
-    icon: "🗺️",
-  },
+const services = [
+  ["Sitios web profesionales", "Creo un sitio donde tus clientes puedan conocer lo que haces, revisar tus servicios y ponerse en contacto contigo."],
+  ["Sistemas de gestión", "Si llevas pedidos, inventarios o expedientes en archivos separados, puedo reunirlos en una herramienta que tu equipo consulte y actualice."],
+  ["Software a medida", "Desarrollo aplicaciones adaptadas a tu forma de trabajar, desde un sistema de reservas hasta un portal privado para tus clientes."],
+  ["Digitalización y automatización", "Convierto formatos de papel en formularios digitales y automatizo tareas repetitivas como generar reportes o enviar recordatorios."],
 ];
 
 export default function AboutSection() {
   return (
-    <section className="flex items-center justify-center">
-      <div className="about-inner">
-        <div className="panel-left">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5 }}
-            className="section-label"
-          >
-            Sobre mí
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="heading"
-          >
-            Fullstack
-            <br />
-            <span>Developer</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="font-thin leading-relaxed text-brand-textMuted"
-          >
-            Graduado del{" "}
-            <strong>Instituto Tecnológico Superior de Xalapa</strong>, Ingeniero
-            en Sistemas Computacionales con más de{" "}
-            <strong>5 años de experiencia</strong> construyendo aplicaciones web
-            de alto impacto.
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="font-thin leading-relaxed text-brand-textMuted"
-          >
-            Especializado en arquitecturas Fullstack modernas. Profesional
-            autodidacta con enfoque en software{" "}
-            <strong>modular, mantenible y de alto impacto</strong>, con
-            capacidad de adaptación rápida a nuevas tecnologías.
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="bio-extra text-sm text-brand-textMuted"
-          >
-            Disfruto explorar problemas complejos que combinan optimización,
-            lógica y diseño estructural. Además, tengo una fuerte pasión por el
-            desarrollo de videojuegos como espacio para integrar creatividad,
-            ingeniería y simulación interactiva.
-          </motion.p>
-        </div>
-
-        <div className="panel-right">
-          <div className="exp-header">
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.5 }}
-              className="section-label"
-            >
-              Experiencia Laboral
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <Card>
-                <div className="org-name">
-                  H. Ayuntamiento de San Juan Bautista Tuxtepec, Oaxaca
-                </div>
-                <span className="badge">2021 – 2024</span>
-              </Card>
-            </motion.div>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <div className="projects-label">Proyectos destacados</div>
-            <div className="projects-list">
-              {projects.map((p, index) => (
-                <div key={index} className="project-item">
-                  <span className="project-icon">{p.icon}</span>
-                  <div className="project-info">
-                    <span className="project-name">{p.name}</span>
-                    <span className="project-tag">{p.tag}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <div className="flex flex-wrap gap-2 mt-4">
-            {skills.map((skill, index) => (
-              <motion.span
-                initial={{ opacity: 0, y: -50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.5 }}
-                transition={{ duration: 0.6, delay: 0.05 * index }}
-                key={skill}
-                className="pill"
-              >
-                {skill}
-              </motion.span>
+    <>
+      <section id="servicios" className="bg-[#f5f8fc]">
+        <div className="wrap section split">
+          <h2>¿En qué puedo <em>ayudarte?</em></h2>
+          <div className="divide-y divide-line">
+            {services.map(([title, text], index) => (
+              <div key={title} className="flex gap-4 py-7 first:pt-0 last:pb-0 md:gap-7">
+                <span aria-hidden="true" className="pt-1 font-mono text-sm text-accent">0{index + 1}</span>
+                <div><h3>{title}</h3><p className="mt-2">{text}</p></div>
+              </div>
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+      <section id="sobre-mi" className="wrap section split">
+        <div>
+          <h2>Sobre mí<span className="text-accent">.</span></h2>
+          <a href={contact.cv} className="link mt-4 text-accent" download="Angel-Sanchez-CV.pdf">Descargar CV <FiDownload/></a>
+        </div>
+        <div className="space-y-5">
+          <p>Soy Ángel de Jesús Sánchez Romero, ingeniero en Sistemas Computacionales por el Instituto Tecnológico Superior de Xalapa. He desarrollado sitios para empresas y sistemas para el Ayuntamiento de San Juan Bautista Tuxtepec, Oaxaca.</p>
+          <p>Trabajo directamente contigo. Primero me cuentas cómo haces las cosas hoy y qué te gustaría cambiar. Acordamos qué debe resolver la primera versión, te muestro los avances y probamos juntos la aplicación antes de la entrega.</p>
+          <div className="border-t border-line pt-5">
+            <h3>Herramientas que uso</h3>
+            <p className="mt-3">Para las interfaces uso TypeScript, React, Next.js, Angular y Tailwind CSS. En el servidor trabajo con Node.js o Python y FastAPI. Según el proyecto, utilizo PostgreSQL, MongoDB, Redis, Docker, Firebase o AWS.</p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

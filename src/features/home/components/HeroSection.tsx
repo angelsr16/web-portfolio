@@ -1,199 +1,69 @@
-import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FaFileArrowDown } from "react-icons/fa6";
-import { Separator } from "../../../components/Separator";
-import HeroLink from "./HeroLink";
-import TechItem from "./TechItem";
+import { useRef, useState } from "react";
+import { FiArrowDown, FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
+import { whatsappUrl } from "../contact";
 
-export const HeroSection = () => {
+const sections = [
+  ["inicio", "Inicio"],
+  ["proyectos", "Proyectos"],
+  ["servicios", "Servicios"],
+  ["sobre-mi", "Sobre mí"],
+];
+
+export function Navigation() {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
   return (
-    <section className="md:my-40 my-10 flex flex-col items-center">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-      >
-        <h2 className="md:text-5xl text-3xl text-center font-black mb-3 text-shine">
-          Ángel de Jesús Sánchez Romero
-        </h2>
-
-        <p className="md:text-4xl text-white mb-10 text-xl font-bold text-center">
-          Desarrollador Full Stack
-        </p>
-      </motion.div>
-
-      <div className="flex flex-wrap justify-center gap-3 mb-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
+    <header className="sticky top-0 z-20 border-b border-line bg-white">
+      <nav aria-label="Principal" className="wrap flex h-17 items-center justify-between md:h-21"
+        onClick={event => { if ((event.target as Element).closest("a")) setOpen(false); }}
+        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
+        onKeyDown={event => {
+          if (open && event.key === "Escape") {
+            setOpen(false);
+            toggle.current?.focus();
+          }
+        }}>
+        <a href="#inicio" className="name">Ángel Sánchez<span className="text-accent">.</span></a>
+        <a href="#contacto" className="link ml-auto hidden text-accent md:order-1 md:ml-0 md:inline-flex">Contacto <FiArrowUpRight size={18}/></a>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Escríbeme por WhatsApp (abre en otra pestaña)"
+          className="whatsapp grid place-items-center rounded-full bg-[#087e55] text-white hover:bg-[#066646]"
         >
-          <HeroLink
-            target="_blank"
-            href="https://www.linkedin.com/in/angelsr16/"
-          >
-            LinkedIn
-            <FaLinkedin className="md:text-2xl text-lg text-white" />
-          </HeroLink>
-        </motion.div>
+          <FaWhatsapp aria-hidden="true" />
+        </a>
+        <button type="button" className="ml-2 flex size-11 shrink-0 items-center justify-end md:hidden" ref={toggle}
+          aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open} aria-controls="menu"
+          onClick={() => setOpen(!open)}>
+          {open ? <FiX size={23}/> : <FiMenu size={23}/>}
+        </button>
+        <div id="menu" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-line bg-white px-[6%] max-h-[calc(100dvh-69px)] overflow-y-auto pb-5 md:static md:max-h-none md:overflow-visible md:flex md:flex-row md:gap-8 md:border-0 md:p-0 lg:gap-11`}>
+          {sections.map(([id, label]) => <a className="py-3 hover:text-accent" key={id} href={`#${id}`}>{label}</a>)}
+          <a className="py-3 text-accent md:hidden" href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </header>
+  );
+}
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-        >
-          <HeroLink target="_blank" href="https://github.com/angelsr16">
-            Github
-            <FaGithub className="md:text-2xl text-lg text-white" />
-          </HeroLink>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.6 }}
-        >
-          <HeroLink href="cv.pdf" download="CV - Angel Sanchez.pdf">
-            Descargar CV
-            <FaFileArrowDown className="size-5 group-hover:translate-y-1/5 transition text-white" />
-          </HeroLink>
-        </motion.div>
+export function HeroSection() {
+  return (
+    <section className="wrap hero">
+      <div>
+        <h1>Soy Ángel Sánchez<span className="text-accent">,</span>
+          <em className="block">desarrollador de software.</em>
+        </h1>
+        <p>Desarrollo sitios web, sistemas de gestión y aplicaciones a medida para negocios y personas que quieren simplificar su trabajo.</p>
+        <div className="actions flex flex-wrap items-center gap-x-7 gap-y-2">
+          <a href="#proyectos" className="primary">Ver mis proyectos <FiArrowDown size={18}/></a>
+          <a href={whatsappUrl} className="link" target="_blank" rel="noopener noreferrer">Hablemos de tu proyecto <FiArrowUpRight size={18}/></a>
+        </div>
       </div>
-
-      <motion.div
-        className="flex flex-col justify-center items-center"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 5 }}
-      >
-        <span className="flex gap-1 items-center text-white group select-none font-thin italic">
-          Siempre aprendiendo, siempre construyendo
-        </span>
-
-        <Separator className="w-12 mt-5 mb-10" />
-
-        <p className="text-lg text-white text-center font-thin mb-5">
-          +5 años de experiencia.{" "}
-          <span className="text-brand-primary">
-            Ingeniero en Sistemas y Desarrollador de Software
-          </span>
-        </p>
-      </motion.div>
-
-      <div className="w-full flex flex-wrap justify-center gap-3 md:px-0">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-        >
-          <TechItem imageTitle="react" techTitle="React" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.6 }}
-        >
-          <TechItem imageTitle="nextjs" techTitle="Next.js" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.7 }}
-        >
-          <TechItem imageTitle="angular" techTitle="Angular" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.8 }}
-        >
-          <TechItem imageTitle="tailwind" techTitle="TailwindCSS" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.9 }}
-        >
-          <TechItem imageTitle="typescript" techTitle="Typescript" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1 }}
-        >
-          <TechItem imageTitle="nodejs" techTitle="Node.js" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.1 }}
-        >
-          <TechItem imageTitle="python" techTitle="Python" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.2 }}
-        >
-          <TechItem imageTitle="fastapi" techTitle="FastAPI" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.3 }}
-        >
-          <TechItem imageTitle="postgresql" techTitle="PostgreSQL" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.4 }}
-        >
-          <TechItem imageTitle="prisma" techTitle="Prisma" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.5 }}
-        >
-          <TechItem imageTitle="mongodb" techTitle="MongoDB" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.6 }}
-        >
-          <TechItem imageTitle="redis" techTitle="Redis" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.7 }}
-        >
-          <TechItem imageTitle="docker" techTitle="Docker" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.8 }}
-        >
-          <TechItem imageTitle="aws" techTitle="AWS" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.9 }}
-        >
-          <TechItem imageTitle="firebase" techTitle="Firebase" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 2 }}
-        >
-          <TechItem imageTitle="unity" techTitle="Unity" />
-        </motion.div>
-      </div>
+      <img src="/images/escritorio.webp" alt="" width="1200" height="800" fetchPriority="high"/>
     </section>
   );
-};
+}
