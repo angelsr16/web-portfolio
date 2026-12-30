@@ -1,3 +1,9 @@
+## Capturas de proyectos
+
+Agrega las capturas a la carpeta correspondiente dentro de `public/images/proyectos/`. Conserva `00-portada.webp` como primera imagen del proyecto. Usa prefijos numéricos y nombres descriptivos, por ejemplo `05-panel-de-clientes.webp`. El nombre se utiliza como texto alternativo.
+
+Las galerías admiten WebP, AVIF, PNG, JPG y JPEG. Para reducir la descarga, usa WebP optimizado. Vite detecta las altas y bajas al trabajar con `pnpm dev` y vuelve a leer las carpetas al ejecutar `pnpm build`. Para actualizar el sitio publicado, despliega la nueva compilación.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

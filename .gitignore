@@ -25,3 +25,6 @@ dist-ssr
 
 # Firebase Hosting cache
 .firebase/
+
+# Original artwork (the optimized share image lives in public/images)
+/generated_images/

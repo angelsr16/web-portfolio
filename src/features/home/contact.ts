@@ -7,4 +7,23 @@ export const contact = {
   cv: "/cv.pdf",
 };
 
-export const whatsappUrl = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.message)}`;
+function whatsappLink(message: string) {
+  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+export const whatsappUrl = whatsappLink(contact.message);
+
+export function projectInquiry(data: FormData) {
+  const read = (key: string) => String(data.get(key) ?? "").trim();
+  const budget = read("budget");
+  const date = read("date");
+  const message = [
+    `Hola, Ángel. Soy ${read("name")} y me gustaría conversar contigo sobre un proyecto.`,
+    "",
+    `Tipo de proyecto: ${read("project")}`,
+    `Lo que necesito: ${read("description")}`,
+    ...(budget ? [`Presupuesto aproximado: ${budget}`] : []),
+    ...(date ? [`Fecha estimada: ${date}`] : []),
+  ];
+  return whatsappLink(message.join("\n"));
+}
